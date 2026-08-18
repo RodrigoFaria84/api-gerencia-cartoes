@@ -38,6 +38,15 @@ public interface CartaoDTOMapper {
     CartaoCredito toDomain(CriarCartaoRequestDTO dto);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "dataHora", expression = "java(LocalDateTime.now())")
+    @Mapping(target = "dataHora", ignore = true)
     Compra toDomain(RegistrarCompraRequestDTO dto);
+    
+    /**
+     * Método auxiliar para aplicar data/hora após mapeamento.
+     */
+    default Compra toDomainWithDateTime(RegistrarCompraRequestDTO dto) {
+        Compra compra = toDomain(dto);
+        compra.setDataHora(LocalDateTime.now());
+        return compra;
+    }
 }

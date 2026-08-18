@@ -79,7 +79,7 @@ public class CartaoController {
             @PathVariable String id,
             @Valid @RequestBody RegistrarCompraRequestDTO dto) {
 
-        Compra compra = mapper.toDomain(dto);
+        Compra compra = mapper.toDomainWithDateTime(dto);
         CartaoCredito cartao = cartaoService.registrarCompra(id, compra);
         return ResponseEntity.ok(mapper.toDTO(cartao));
     }
