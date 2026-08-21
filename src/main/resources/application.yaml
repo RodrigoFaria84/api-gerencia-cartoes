@@ -2,20 +2,14 @@ spring:
   application:
     name: api-gerencia-cartoes
 
-  datasource:
-    url: jdbc:sqlite:gerencia-cartoes.db
-    driver-class-name: org.sqlite.JDBC
-    username:
-    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
 
-    jpa:
-      hibernate:
-        ddl-auto: update
-      show-sql: true
-
-    data:
-      mongodb:
-        uri: mongodb://localhost:27017/gerencia-cartoes
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/gerencia-cartoes
 
   server:
     port: 8080

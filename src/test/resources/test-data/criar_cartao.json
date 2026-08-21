@@ -1,0 +1,14 @@
+{
+  "request": {
+    "nomeTitular": "João Silva",
+    "numeroMascarado": "**** **** **** 1234",
+    "limiteTotal": 5000.00
+  },
+  "expectedResponse": {
+    "id": "<uuid>",
+    "nomeTitular": "João Silva",
+    "numeroMascarado": "**** **** **** 1234",
+    "limiteTotal": 5000.00,
+    "limiteDisponivel": 5000.00
+  }
+}

@@ -5,12 +5,12 @@ Uma aplicação Spring Boot para gerenciar cartões de crédito com arquitetura 
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://adoptopenjdk.net/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![MongoDB](https://img.shields.io/badge/MongoDB-7.0-green.svg)](https://www.mongodb.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-3-blue.svg)](https://www.sqlite.org/)
+<!-- SQLite references removed: project no longer uses SQLite for persistence -->
 
 ## ✨ Características
 
 - 🏗️ **Arquitetura Hexagonal** (Clean Architecture)
-- 🗄️ **Persistência Dupla**: MongoDB + SQLite
+- 🗄️ **Persistência**: MongoDB (primary). SQLite references removed.
 - 📚 **Documentação OpenAPI**: Swagger UI integrado
 - ✅ **Validação Completa**: Bean Validation em todos os DTOs
 - 🔄 **Mappers Automáticos**: MapStruct para conversão de objetos
@@ -146,8 +146,8 @@ O projeto segue a **Arquitetura Hexagonal** (Clean Architecture):
                  │
 ┌────────────────▼─────────────────────────┐
 │     Camada de Infraestrutura             │
-│  (Repositórios, Adaptadores)            │
-│  (MongoDB, SQLite)                       │
+ │  (Repositórios, Adaptadores)            │
+ │  (MongoDB)                               │
 └──────────────────────────────────────────┘
 ```
 
@@ -158,10 +158,7 @@ O projeto segue a **Arquitetura Hexagonal** (Clean Architecture):
 - Acesso rápido e escalável
 - URI padrão: `mongodb://localhost:27017/gerencia-cartoes`
 
-### SQLite (Backup)
-- Armazena faturas
-- Arquivo local: `gerencia-cartoes.db`
-- Útil para relatórios offline
+<!-- SQLite removed: faturas persistence via SQLite was removed from the project. -->
 
 ## 🔧 Configuração
 
@@ -172,9 +169,7 @@ spring:
   application:
     name: api-gerencia-cartoes
   
-  datasource:
-    url: jdbc:sqlite:gerencia-cartoes.db
-    driver-class-name: org.sqlite.JDBC
+  # Datasource configuration: previously used SQLite. Configure your datasource here.
   
   data:
     mongodb:

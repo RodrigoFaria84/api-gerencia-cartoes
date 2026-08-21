@@ -1,0 +1,9 @@
+{
+  "request": {
+    "valorPagamento": 200.00
+  },
+  "expectedResponse": {
+    "status": 204,
+    "message": "Pagamento realizado com sucesso"
+  }
+}

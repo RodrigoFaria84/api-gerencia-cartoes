@@ -1,0 +1,18 @@
+{
+  "expectedResponse": [
+    {
+      "id": "<uuid-compra-1>",
+      "descricao": "Padaria",
+      "valor": 20.50,
+      "categoria": "ALIMENTACAO",
+      "data": "2026-08-15T08:30:00"
+    },
+    {
+      "id": "<uuid-compra-2>",
+      "descricao": "Posto de gasolina",
+      "valor": 120.00,
+      "categoria": "TRANSPORTE",
+      "data": "2026-08-18T14:10:00"
+    }
+  ]
+}

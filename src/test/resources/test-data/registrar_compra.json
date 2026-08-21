@@ -1,0 +1,20 @@
+{
+  "request": {
+    "descricao": "Compra supermercado",
+    "valor": 150.75,
+    "categoria": "ALIMENTACAO"
+  },
+  "expectedResponse": {
+    "idCartao": "<uuid>",
+    "compras": [
+      {
+        "id": "<uuid-compra>",
+        "descricao": "Compra supermercado",
+        "valor": 150.75,
+        "categoria": "ALIMENTACAO",
+        "data": "2026-08-21T10:00:00"
+      }
+    ],
+    "limiteDisponivel": 4849.25
+  }
+}

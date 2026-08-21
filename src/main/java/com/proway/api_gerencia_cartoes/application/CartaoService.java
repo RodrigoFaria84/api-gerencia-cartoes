@@ -1,14 +1,19 @@
 package com.proway.api_gerencia_cartoes.application;
 
 import com.proway.api_gerencia_cartoes.domain.model.Compra;
+import com.proway.api_gerencia_cartoes.domain.model.Fatura;
 import com.proway.api_gerencia_cartoes.domain.ports.CartaoRepositoryPort;
 import com.proway.api_gerencia_cartoes.domain.ports.CartaoServicePort;
+import com.proway.api_gerencia_cartoes.domain.ports.FaturaRepositoryPort;
 import com.proway.api_gerencia_cartoes.domain.model.CartaoCredito;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Serviço de aplicação para gerenciar operações com cartões de crédito.
@@ -20,6 +25,7 @@ import java.util.List;
 public class CartaoService implements CartaoServicePort {
 
     private final CartaoRepositoryPort cartaoRepository;
+    private final FaturaRepositoryPort faturaRepository;
 
     @Override
     public CartaoCredito criarCartao(CartaoCredito cartao) {
@@ -40,7 +46,9 @@ public class CartaoService implements CartaoServicePort {
         cartao.setLimiteDisponivel(novoLimiteDisp);
         cartao.getCompras().add(compra);
 
-        return cartaoRepository.salvar(cartao);
+        CartaoCredito salvo = cartaoRepository.salvar(cartao);
+        atualizarFaturaDoMesCorrente(salvo);
+        return salvo;
     }
 
     @Override
@@ -75,5 +83,31 @@ public class CartaoService implements CartaoServicePort {
         cartao.setSaldoFaturaAtual(novoSaldo.max(BigDecimal.ZERO));
         cartao.setLimiteDisponivel(novoLimiteDisp);
         cartaoRepository.salvar(cartao);
+        atualizarFaturaDoMesCorrente(cartao);
+    }
+
+    /**
+     * Cria ou atualiza a fatura do mês corrente para o cartão informado,
+     * refletindo o saldo atual da fatura e o status de pagamento.
+     * @param cartao o cartão de crédito com o saldo atualizado
+     */
+    private void atualizarFaturaDoMesCorrente(CartaoCredito cartao) {
+        LocalDate mesReferencia = YearMonth.now().atDay(1);
+
+        Optional<Fatura> faturaExistente = faturaRepository.buscarPorCartao(cartao.getId())
+                .stream()
+                .filter(f -> mesReferencia.equals(f.getMesReferencia()))
+                .findFirst();
+
+        Fatura fatura = faturaExistente.orElseGet(() -> Fatura.builder()
+                .idCartao(cartao.getId())
+                .mesReferencia(mesReferencia)
+                .build());
+
+        fatura.setValorTotal(cartao.getSaldoFaturaAtual());
+        fatura.setPaga(cartao.getSaldoFaturaAtual().compareTo(BigDecimal.ZERO) == 0);
+
+        faturaRepository.salvar(fatura);
     }
 }
+

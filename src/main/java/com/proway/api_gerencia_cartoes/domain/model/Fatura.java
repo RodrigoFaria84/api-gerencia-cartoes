@@ -1,6 +1,5 @@
-package com.proway.api_gerencia_cartoes.infrastructure.persistence.sqlite;
+package com.proway.api_gerencia_cartoes.domain.model;
 
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,24 +9,18 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * Entidade JPA para representar uma Fatura no SQLite.
+ * Modelo de domínio que representa uma Fatura de cartão de crédito.
  */
-@Entity
-@Table(name = "faturas")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @SuppressWarnings("unused")
-public class FaturaEntity {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+public class Fatura {
+    private String id;
     private String idCartao;
     private LocalDate mesReferencia;
     private BigDecimal valorTotal;
     private boolean paga;
-
 }
+
